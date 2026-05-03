@@ -1,0 +1,20 @@
+{application, chargon,
+ [{description, "Diameter Gy online charging gateway"},
+  {vsn, "0.7.2"},
+  {registered, [chargon_sup, chargon_router, chargon_balance]},
+  {mod, {chargon_app, []}},
+  {applications, [kernel, stdlib, crypto, sasl]},
+  {env, [
+      {origin_host,  <<"ocs01.example.net">>},
+      {origin_realm, <<"example.net">>},
+      {product_name, <<"chargon">>},
+      {vendor_id, 10415},
+      {listen_port, 3868},
+      {watchdog_tw_ms, 30000},
+      {session_idle_ms, 600000},
+      {audit_dir, "/var/log/chargon"}
+  ]},
+  {modules, []},
+  {licenses, ["Apache-2.0"]},
+  {links, []}
+ ]}.
